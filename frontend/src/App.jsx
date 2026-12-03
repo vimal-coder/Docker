@@ -65,119 +65,178 @@ function App() {
     }
   }
 
+  const initials = (name) =>
+    name
+      .split(' ')
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0].toUpperCase())
+      .join('')
+
+  const steps = [
+    { title: 'Enter your name', text: 'Type your full name as you want it saved.' },
+    { title: 'Add your age', text: 'Use a number between 1 and 120.' },
+    {
+      title: 'Mobile number',
+      text: 'Exactly 10 digits, with no spaces, dashes or country code.',
+    },
+    { title: 'Click Register', text: 'Your details are saved right away.' },
+    {
+      title: 'Check the result',
+      text: 'Green means saved. Red explains what to fix.',
+    },
+  ]
+
   return (
-    <div className="container">
-      <header className="welcome">
-        <h1>Welcome to User Register Website</h1>
-        <p>Register your details quickly and view all saved users below.</p>
-      </header>
+    <div className="page">
+      <div className="blob blob-1" />
+      <div className="blob blob-2" />
 
-      <div className="layout">
-      <main className="main-col">
-      <h2 className="section-title">User Details</h2>
+      <div className="container">
+        <header className="hero">
+          <div className="hero-text">
+            <span className="badge">✨ Quick &amp; easy sign up</span>
+            <h1>Welcome to User Register Website</h1>
+            <p>Register your details in seconds and see everyone who has joined.</p>
+          </div>
+          <div className="stat">
+            <span className="stat-number">{users.length}</span>
+            <span className="stat-label">Registered users</span>
+          </div>
+        </header>
 
-      <form className="card" onSubmit={handleSubmit}>
-        <label>
-          Name
-          <input
-            type="text"
-            name="name"
-            value={form.name}
-            onChange={handleChange}
-            placeholder="Enter your name"
-            required
-          />
-        </label>
+        <div className="layout">
+          <main className="main-col">
+            <form className="card" onSubmit={handleSubmit}>
+              <div className="card-head">
+                <h2>📝 User Details</h2>
+                <p>Fill in the form below to register.</p>
+              </div>
 
-        <label>
-          Age
-          <input
-            type="number"
-            name="age"
-            value={form.age}
-            onChange={handleChange}
-            placeholder="Enter your age"
-            min="1"
-            max="120"
-            required
-          />
-        </label>
+              <label>
+                Name
+                <div className="field">
+                  <span className="field-icon">👤</span>
+                  <input
+                    type="text"
+                    name="name"
+                    value={form.name}
+                    onChange={handleChange}
+                    placeholder="Enter your name"
+                    required
+                  />
+                </div>
+              </label>
 
-        <label>
-          Mobile Number
-          <input
-            type="tel"
-            name="mobile"
-            value={form.mobile}
-            onChange={handleChange}
-            placeholder="10 digit mobile number"
-            maxLength={10}
-            required
-          />
-        </label>
+              <div className="row">
+                <label>
+                  Age
+                  <div className="field">
+                    <span className="field-icon">🎂</span>
+                    <input
+                      type="number"
+                      name="age"
+                      value={form.age}
+                      onChange={handleChange}
+                      placeholder="Your age"
+                      min="1"
+                      max="120"
+                      required
+                    />
+                  </div>
+                </label>
 
-        <button type="submit" disabled={loading}>
-          {loading ? 'Saving...' : 'Submit'}
-        </button>
+                <label>
+                  Mobile Number
+                  <div className="field">
+                    <span className="field-icon">📱</span>
+                    <input
+                      type="tel"
+                      name="mobile"
+                      value={form.mobile}
+                      onChange={handleChange}
+                      placeholder="10 digit number"
+                      maxLength={10}
+                      required
+                    />
+                  </div>
+                </label>
+              </div>
 
-        {message && <p className={`message ${message.type}`}>{message.text}</p>}
-      </form>
+              <button type="submit" disabled={loading}>
+                {loading ? <span className="spinner" /> : 'Register →'}
+              </button>
 
-      <div className="card">
-        <h2>Saved Users</h2>
-        {users.length === 0 ? (
-          <p className="empty">No users yet</p>
-        ) : (
-          <table>
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Age</th>
-                <th>Mobile</th>
-              </tr>
-            </thead>
-            <tbody>
-              {users.map((u) => (
-                <tr key={u.id}>
-                  <td>{u.id}</td>
-                  <td>{u.name}</td>
-                  <td>{u.age}</td>
-                  <td>{u.mobile}</td>
-                </tr>
+              {message && (
+                <p className={`message ${message.type}`}>
+                  {message.type === 'success' ? '✅' : '⚠️'} {message.text}
+                </p>
+              )}
+            </form>
+
+            <div className="card">
+              <div className="card-head row-between">
+                <h2>👥 Saved Users</h2>
+                <span className="count">{users.length}</span>
+              </div>
+              {users.length === 0 ? (
+                <div className="empty">
+                  <span>🗂️</span>
+                  <p>No users yet. Be the first to register!</p>
+                </div>
+              ) : (
+                <div className="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Mobile</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {users.map((u) => (
+                        <tr key={u.id}>
+                          <td className="muted">#{u.id}</td>
+                          <td>
+                            <div className="user">
+                              <span className="avatar">{initials(u.name)}</span>
+                              {u.name}
+                            </div>
+                          </td>
+                          <td>{u.age}</td>
+                          <td className="mono">{u.mobile}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          </main>
+
+          <aside className="card instructions">
+            <div className="card-head">
+              <h2>📋 How to Register</h2>
+              <p>Follow these simple steps.</p>
+            </div>
+            <ol className="steps">
+              {steps.map((s, i) => (
+                <li key={s.title}>
+                  <span className="step-num">{i + 1}</span>
+                  <div>
+                    <strong>{s.title}</strong>
+                    <p>{s.text}</p>
+                  </div>
+                </li>
               ))}
-            </tbody>
-          </table>
-        )}
-      </div>
-      </main>
+            </ol>
+            <div className="note">💡 All fields are required.</div>
+          </aside>
+        </div>
 
-      <aside className="card instructions">
-        <h2>How to Register</h2>
-        <ol>
-          <li>
-            <strong>Name:</strong> Enter your full name.
-          </li>
-          <li>
-            <strong>Age:</strong> Enter a number between 1 and 120.
-          </li>
-          <li>
-            <strong>Mobile Number:</strong> Enter exactly 10 digits, with no
-            spaces, dashes or country code.
-          </li>
-          <li>
-            Click <strong>Submit</strong> to save your details.
-          </li>
-          <li>
-            A green message confirms success. A red message explains what to
-            fix.
-          </li>
-          <li>
-            Your entry appears in the <strong>Saved Users</strong> table.
-          </li>
-        </ol>
-        <p className="note">All fields are required.</p>
-      </aside>
+        <footer className="footer">© {new Date().getFullYear()} User Register Website</footer>
       </div>
     </div>
   )
