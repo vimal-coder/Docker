@@ -67,7 +67,14 @@ function App() {
 
   return (
     <div className="container">
-      <h1>User Details</h1>
+      <header className="welcome">
+        <h1>Welcome to User Register Website</h1>
+        <p>Register your details quickly and view all saved users below.</p>
+      </header>
+
+      <div className="layout">
+      <main className="main-col">
+      <h2 className="section-title">User Details</h2>
 
       <form className="card" onSubmit={handleSubmit}>
         <label>
@@ -142,6 +149,35 @@ function App() {
             </tbody>
           </table>
         )}
+      </div>
+      </main>
+
+      <aside className="card instructions">
+        <h2>How to Register</h2>
+        <ol>
+          <li>
+            <strong>Name:</strong> Enter your full name.
+          </li>
+          <li>
+            <strong>Age:</strong> Enter a number between 1 and 120.
+          </li>
+          <li>
+            <strong>Mobile Number:</strong> Enter exactly 10 digits, with no
+            spaces, dashes or country code.
+          </li>
+          <li>
+            Click <strong>Submit</strong> to save your details.
+          </li>
+          <li>
+            A green message confirms success. A red message explains what to
+            fix.
+          </li>
+          <li>
+            Your entry appears in the <strong>Saved Users</strong> table.
+          </li>
+        </ol>
+        <p className="note">All fields are required.</p>
+      </aside>
       </div>
     </div>
   )
